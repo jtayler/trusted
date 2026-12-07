@@ -124,7 +124,6 @@
                                           <span class="fas fa-check-circle rank-pill-icon"></span>
                                           <span class="rank-pill-text">
                                              <span id="rank-pill-rank" class="rank-pill-rank"><%= user.authorRank %></span>
-                                             <span id="rank-pill-score" class="rank-pill-score"><%= user.authorRankScore ? user.authorRankScore + ' of 5' : ' ' %></span>
                                           </span>
                                        </a>
                                     <% } else { %>
@@ -317,7 +316,8 @@
             var rankPill = document.getElementById('rank-pill');
             rankPill.className = 'rank-pill is-live bg-' + liveColor + ' ' + textClass;
             document.getElementById('rank-pill-rank').textContent = verifiedDetails.rank;
-            document.getElementById('rank-pill-score').textContent = verifiedDetails.score + ' of 5';
+            // Score intentionally omitted from the badge — rank + color only (see README "The Badge").
+            // The score is still cached and available in verifiedDetails.score if a platform wants it.
 
             if (!makePrivate) {
                 var truanonConfigs = filterDataConfigurations(verifiedDetails, "truanon", "social");

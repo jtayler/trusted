@@ -44,11 +44,13 @@ This isn't a lesser standard than ID — it's a better fit for where identity ac
 
 ## The Badge
 
-On a profile, show the full badge: rank, score, and color together. The score is the value: a 4.2 means the same level of trust and transparency for any member, regardless of which properties back it.
+Rank and color are what people actually go by — show those. **Score is optional.** A platform can include it or leave it off; this reference app leaves it off, matching the static site. Rank + color already says what a viewer needs, and the number is there for you if you want it — never a requirement. Make the badge look however fits your product.
 
-![Hanna's badge in a Bluesky-style profile — rank, score, and color together.](images/badge-hanna-bluesky.png)
+When you do show it, keep straight what it is: **score is reflected, not awarded.** A bare `2.6` can read like a grade an authority handed down for a performance — a contest to win or lose. It isn't. It's a mirror of the member's own public presence and the visibility *they* chose to grant; nobody assigned it and nobody is scoring them. If the number invites that misread on your surface, drop it and show rank alone.
 
-Everywhere else, reduce it the way a military ribbon rack does: a rank-colored ring around a photo, a colored check beside a name, or just the rank word. Color alone carries rank. A reduced mark that opens the full rank and score when tapped is richer still. The design is yours. Colors and display examples are in the [Brand Kit](https://img.truanon.com/MediaKit/truanon-brand-kit-v1/README.html); why a visible ladder motivates members is in [Merit Recognition and Reward](https://truanon.com/writing/posts/merit-recognition-and-reward/).
+![Hanna's badge in a Bluesky-style profile — rank and color carry it; any score is optional.](images/badge-hanna-bluesky.png)
+
+Everywhere else, reduce it the way a military ribbon rack does: a rank-colored ring around a photo, a colored check beside a name, or just the rank word. Color alone carries rank. A reduced mark that opens the full detail when tapped is richer still. The design is yours. Colors and display examples are in the [Brand Kit](https://img.truanon.com/MediaKit/truanon-brand-kit-v1/README.html); why a visible ladder motivates members is in [Merit Recognition and Reward](https://truanon.com/writing/posts/merit-recognition-and-reward/).
 
 **Achievements:** When a member grants visibility to GitHub, LinkedIn, TikTok, or any type of property, your server can query that platform's API with the verified account. The link may never be shown to viewers — the derived badge is yours to create. "Verified Developer," "Active Creator" — whatever fits your platform. Verified properties are both a display signal and a data source your platform can act on independently. These are your ribbons: you award them and can take them back. Rank is different: it is reflected, never awarded.
 
