@@ -164,7 +164,7 @@
                   <h5 class="modal-title" id="verificationModalLabel">Verify Profile</h5>
                   <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                </div>
-               <div class="modal-body" style="height: 840px; padding: 0;">
+               <div class="modal-body" style="height: 560px; padding: 0;">
                   <iframe id="verificationIframe" src="" frameborder="0" style="width: 100%; height: 100%;"></iframe>
                </div>
             </div>
@@ -247,31 +247,12 @@
             }
          })();
 
-         // Verification modal / polling logic
-         let pollTimer = null;
-
-         function startVerificationPolling() {
-            pollTimer = setInterval(async () => {
-               try {
-                  const res = await fetch(`/users/${username}/truanon`);
-                  const data = await res.json();
-                  if (data && data.authorRank && data.authorRank !== 'Unknown') {
-                     clearInterval(pollTimer);
-                     bootstrap.Modal.getInstance(document.getElementById('verificationModal')).hide();
-                     window.location.reload();
-                  }
-               } catch (e) { /* keep polling */ }
-            }, 3000);
-         }
-
-         function stopPolling() {
-            if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
-         }
-
+         // Verification modal logic. Completion is event-driven: the TruAnon popup posts
+         // 'closeVerificationModal' on success and we reload. No polling -- nothing should sit
+         // pinging the API on a timer.
          window.addEventListener('message', (event) => {
             const action = event.data && event.data.action;
             if (action === 'closeVerificationModal' || action === 'verificationComplete') {
-               stopPolling();
                bootstrap.Modal.getInstance(document.getElementById('verificationModal')).hide();
                window.location.reload();
             }
@@ -281,9 +262,7 @@
             document.getElementById('verificationIframe').src = url;
             const modal = new bootstrap.Modal(document.getElementById('verificationModal'));
             modal.show();
-            startVerificationPolling();
             document.getElementById('verificationModal').addEventListener('hidden.bs.modal', () => {
-               stopPolling();
                window.location.reload();
             }, { once: true });
          }
